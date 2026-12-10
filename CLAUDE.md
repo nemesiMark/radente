@@ -31,7 +31,7 @@ Dettagli e storico versioni in **LEGGIMI.txt**.
 - Percorsi, cerchi d'oro e ostacoli nascono dalla sequenza casuale `R()` del livello in `world.js`: non aggiungere, togliere o spostare chiamate a `R()` (per la grafica usare `R2()` o un `rng()` a parte), altrimenti i livelli cambiano. Le stelle e le finestre della 1.2 consumano ancora i loro numeri apposta.
 - Grafica: tone mapping ACES; il buffer della scena è a 16 bit (HalfFloat), quindi niente valori enormi o NaN negli shader (diventano rettangoli neri col bloom; `post.js` e `shade.js` li ripuliscono comunque). Niente `smoothstep` con i bordi al contrario: usare `1.0 - smoothstep(a, b, x)`.
 - «Grafica leggera» ricarica la pagina (sceglie da capo qualità di ombre, particelle e bloom).
-- Repository: https://github.com/nemesiMark/radente (ramo `main`). Commit e push solo su richiesta («g»).
+- Repository: https://github.com/nemesiMark/radente (ramo `main`). Commit e push automatici a fine lavoro (regola generale) e con «g».
 
 ## In sospeso
 - Tarare punteggi e soglie delle stelle giocando davvero (ora contano anche mine e basi).
