@@ -25,15 +25,14 @@ Dettagli e storico versioni in **LEGGIMI.txt**.
 - Regole comuni alle quattro app di Nemesi Web in `~/Documents/work/apps/CLAUDE.md`. Qui: cache `nemesi-radente-N` in `sw.js`, `id` del manifest `"/radente/"`.
 
 ## Regole di lavoro
-- Rispondi sempre in italiano; LEGGIMI e commenti in italiano.
+- LEGGIMI e commenti in italiano.
 - A ogni modifica: alza `VERSIONE` in `js/main.js` e aggiungi la voce in fondo a LEGGIMI.txt (sezione VERSIONI).
 - Dopo modifiche a percorsi o ostacoli, far girare il pilota automatico (#debug) su tutti i livelli: deve arrivare al traguardo prendendo tutti i cerchi.
 - Percorsi, cerchi d'oro e ostacoli nascono dalla sequenza casuale `R()` del livello in `world.js`: non aggiungere, togliere o spostare chiamate a `R()` (per la grafica usare `R2()` o un `rng()` a parte), altrimenti i livelli cambiano. Le stelle e le finestre della 1.2 consumano ancora i loro numeri apposta.
 - Grafica: tone mapping ACES; il buffer della scena è a 16 bit (HalfFloat), quindi niente valori enormi o NaN negli shader (diventano rettangoli neri col bloom; `post.js` e `shade.js` li ripuliscono comunque). Niente `smoothstep` con i bordi al contrario: usare `1.0 - smoothstep(a, b, x)`.
 - «Grafica leggera» ricarica la pagina (sceglie da capo qualità di ombre, particelle e bloom).
-- Repository: https://github.com/nemesiMark/radente (ramo `main`). Commit e push automatici a fine lavoro (regola generale) e con «g».
+- Repository: https://github.com/nemesiMark/radente (ramo `main`).
 
 ## In sospeso
 - Tarare punteggi e soglie delle stelle giocando davvero (ora contano anche mine e basi).
 - Provare la grafica 2.0 su un telefono vero (fluidità con e senza «Grafica leggera»).
-- Icona per installarlo sul telefono.
