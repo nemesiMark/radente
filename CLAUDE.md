@@ -25,7 +25,6 @@ Dettagli e storico versioni in **LEGGIMI.txt**.
 - Regole comuni alle quattro app di Nemesi Web in `~/Documents/work/apps/CLAUDE.md`. Qui: cache `nemesi-radente-N` in `sw.js`, `id` del manifest `"/radente/"`.
 
 ## Regole di lavoro
-- LEGGIMI e commenti in italiano.
 - A ogni modifica: alza `VERSIONE` in `js/main.js` e aggiungi la voce in fondo a LEGGIMI.txt (sezione VERSIONI).
 - Dopo modifiche a percorsi o ostacoli, far girare il pilota automatico (#debug) su tutti i livelli: deve arrivare al traguardo prendendo tutti i cerchi.
 - Percorsi, cerchi d'oro e ostacoli nascono dalla sequenza casuale `R()` del livello in `world.js`: non aggiungere, togliere o spostare chiamate a `R()` (per la grafica usare `R2()` o un `rng()` a parte), altrimenti i livelli cambiano. Le stelle e le finestre della 1.2 consumano ancora i loro numeri apposta.
