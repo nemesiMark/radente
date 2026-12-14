@@ -3,7 +3,7 @@
 Gioco di volo 3D nel browser (computer e telefono). Piloti un jet che deve attraversare i cerchi seguendo una scia luminosa: più voli basso e vicino agli ostacoli, più punti fai. Due missili per abbattere mine sulla rotta e basi radar a terra. 5 livelli con ambientazioni diverse.
 Dettagli e storico versioni in **LEGGIMI.txt**.
 
-- Online con GitHub Pages: https://nemesimark.github.io/radente/ (si aggiorna a ogni push su main).
+- Online con GitHub Pages: https://nemesimark.github.io/radente/ (si aggiorna a ogni push su main). Repository: https://github.com/nemesiMark/radente (ramo `main`).
 - Prova in locale: `cd ~/Documents/work/apps/radente && python3 -m http.server 8123` → http://localhost:8123 (serve un server: i moduli JS non partono aprendo il file con doppio clic).
 - Prova automatica: aprendo http://localhost:8123/#debug c'è `window.__R` (`start(i)`, `tick(dt)`, `input`, `P`, `run`, `world()`, `weapons`, `render()`, `post`, `camera`, `renderer`) per far volare un pilota automatico e controllare che i percorsi siano volabili. Con `__R.dbg.manual = true` il gioco avanza solo con `tick()` (il pilota automatico può correre più veloce del tempo reale; le animazioni CSS invece restano in tempo reale).
 - Three.js 0.160.0 da jsDelivr (importmap in `index.html`, con `three/addons/` per la post-produzione), nessuna installazione.
@@ -20,7 +20,6 @@ Dettagli e storico versioni in **LEGGIMI.txt**.
 - `js/plane.js`: modello del jet, fiamma, missili sotto le ali, ombra finta (solo grafica leggera). `js/input.js`: tastiera, mouse e comandi a tocco. `js/audio.js`: suoni sintetizzati.
 - `js/shade.js`: pezzi di shader in comune (rumore, nebbia atmosferica che sostituisce quella di three.js, limite della luce dei materiali). `js/post.js`: post-produzione (bloom, riflesso del sole, sfocatura del turbo, colori, vignetta). `js/fx.js`: particelle, esplosioni, onde d'urto, detriti, scie, linee di velocità.
 
-
 ## App installabile (PWA)
 - Regole comuni alle quattro app di Nemesi Web in `~/Documents/work/apps/CLAUDE.md`. Qui: cache `nemesi-radente-N` in `sw.js`, `id` del manifest `"/radente/"`.
 
@@ -30,7 +29,6 @@ Dettagli e storico versioni in **LEGGIMI.txt**.
 - Percorsi, cerchi d'oro e ostacoli nascono dalla sequenza casuale `R()` del livello in `world.js`: non aggiungere, togliere o spostare chiamate a `R()` (per la grafica usare `R2()` o un `rng()` a parte), altrimenti i livelli cambiano. Le stelle e le finestre della 1.2 consumano ancora i loro numeri apposta.
 - Grafica: tone mapping ACES; il buffer della scena è a 16 bit (HalfFloat), quindi niente valori enormi o NaN negli shader (diventano rettangoli neri col bloom; `post.js` e `shade.js` li ripuliscono comunque). Niente `smoothstep` con i bordi al contrario: usare `1.0 - smoothstep(a, b, x)`.
 - «Grafica leggera» ricarica la pagina (sceglie da capo qualità di ombre, particelle e bloom).
-- Repository: https://github.com/nemesiMark/radente (ramo `main`).
 
 ## In sospeso
 - Tarare punteggi e soglie delle stelle giocando davvero (ora contano anche mine e basi).
